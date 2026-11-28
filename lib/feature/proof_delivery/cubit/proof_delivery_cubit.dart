@@ -1,12 +1,15 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:formz/formz.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:smart_courier_assistant_app/domain/repository/order_repository.dart';
 import 'package:smart_courier_assistant_app/exceptions/access_denied_exception.dart';
 import 'package:smart_courier_assistant_app/exceptions/data_not_found_exception.dart';
+import 'package:smart_courier_assistant_app/exceptions/geolocation_exception.dart';
 import 'package:smart_courier_assistant_app/exceptions/invalid_credentials_exception.dart';
 import 'package:smart_courier_assistant_app/exceptions/invalid_validation_exception.dart';
 import 'package:smart_courier_assistant_app/exceptions/permission_deny_exception.dart';
 import 'package:smart_courier_assistant_app/exceptions/photo_not_selected_exception.dart';
+import 'package:smart_courier_assistant_app/feature/proof_delivery/cubit/delivery_result_mapper.dart';
 import 'package:smart_courier_assistant_app/feature/proof_delivery/cubit/proof_delivery_state.dart';
 
 class ProofDeliveryCubit extends Cubit<ProofDeliveryState> {
@@ -41,7 +44,15 @@ class ProofDeliveryCubit extends Cubit<ProofDeliveryState> {
   void changeDeliveryResult(DeliveryResult selectedDeliveryResult) {
     final currentDeliveryResult = state.deliveryResult;
     if (currentDeliveryResult == selectedDeliveryResult) return;
-    emit(state.copyWith(deliveryResult: selectedDeliveryResult));
+    int newEmptiesCollected = selectedDeliveryResult == DeliveryResult.failed
+        ? 0
+        : 2;
+    emit(
+      state.copyWith(
+        deliveryResult: selectedDeliveryResult,
+        emptiesCollected: newEmptiesCollected,
+      ),
+    );
   }
 
   void deleteOrderPhoto(String orderPhotoUrl) {
@@ -57,7 +68,7 @@ class ProofDeliveryCubit extends Cubit<ProofDeliveryState> {
 
   void decreaseEmptiesCollected() {
     final currentEmptiesCollected = state.emptiesCollected;
-    if (currentEmptiesCollected <= 1) return;
+    if (currentEmptiesCollected <= 0) return;
     emit(state.copyWith(emptiesCollected: currentEmptiesCollected - 1));
   }
 
@@ -66,10 +77,25 @@ class ProofDeliveryCubit extends Cubit<ProofDeliveryState> {
     try {
       await _orderRepository.createOrderProofOfDelivery(
         orderId,
-        '',
+        state.emptiesCollected,
+        state.deliveryResult.deliveryResultText,
         state.orderPhotos,
       );
       emit(state.copyWith(formStatus: FormzSubmissionStatus.success));
+    } on PermissionDeniedException {
+      emit(
+        state.copyWith(
+          deliveryErrorType: ProofDeliveryErrorType.locationPermissionDenied,
+          formStatus: FormzSubmissionStatus.failure,
+        ),
+      );
+    } on GeolocationException {
+      emit(
+        state.copyWith(
+          deliveryErrorType: ProofDeliveryErrorType.locationServiceDisabled,
+          formStatus: FormzSubmissionStatus.failure,
+        ),
+      );
     } on InvalidCredentialsException {
       emit(
         state.copyWith(

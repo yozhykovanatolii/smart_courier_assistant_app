@@ -21,7 +21,8 @@ abstract interface class OrderRepository {
   Future<String> getOrderPhoto();
   Future<void> createOrderProofOfDelivery(
     String orderId,
-    String courierComment,
+    int entiesCollected,
+    String deliveryResult,
     List<String> orderPhotos,
   );
 }

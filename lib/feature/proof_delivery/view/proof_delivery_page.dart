@@ -150,6 +150,10 @@ class _ProofDeliveryView extends StatelessWidget {
         return l10n.accessDenied;
       case ProofDeliveryErrorType.dataNotFound:
         return l10n.dataNotFound;
+      case ProofDeliveryErrorType.locationPermissionDenied:
+        return l10n.locationPermissionDenied;
+      case ProofDeliveryErrorType.locationServiceDisabled:
+        return l10n.locationServiceDisabled;
     }
   }
 }

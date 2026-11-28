@@ -126,13 +126,18 @@ class OrderRepositoryImpl implements OrderRepository {
   @override
   Future<void> createOrderProofOfDelivery(
     String orderId,
-    String courierComment,
+    int entiesCollected,
+    String deliveryResult,
     List<String> orderPhotos,
   ) async {
+    final position = await GeolocationService.getCurrentLocation();
     await _orderClient.proofDeliveryOfOrder(
       orderId,
-      courierComment,
+      entiesCollected,
       orderPhotos,
+      position.latitude,
+      position.longitude,
+      deliveryResult,
     );
     await loadTodayOrders();
   }

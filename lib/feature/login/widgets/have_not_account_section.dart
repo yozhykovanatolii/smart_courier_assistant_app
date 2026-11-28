@@ -1,11 +1,9 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
-import 'package:smart_courier_assistant_app/feature/proof_delivery/view/proof_delivery_page.dart';
 import 'package:smart_courier_assistant_app/localization/generated/l10n.dart';
 import 'package:smart_courier_assistant_app/router/app_router.gr.dart';
 import 'package:smart_courier_assistant_app/ui/theme/app_colors.dart';
-import 'package:smart_courier_assistant_app/ui/ui_helper.dart';
 
 class HaveNotAccountSection extends StatelessWidget {
   const HaveNotAccountSection({super.key});
@@ -35,13 +33,7 @@ class HaveNotAccountSection extends StatelessWidget {
             ),
             recognizer: TapGestureRecognizer()
               ..onTap = () {
-                //context.router.push(const RegisterRoute());
-                UiHelper.showModalSheet(
-                  context,
-                  const ScaffoldMessenger(
-                    child: ProofDeliveryPage(orderId: '1'),
-                  ),
-                );
+                context.router.push(const RegisterRoute());
               },
           ),
         ],

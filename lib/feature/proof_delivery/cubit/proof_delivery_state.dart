@@ -7,6 +7,8 @@ enum ProofDeliveryErrorType {
   dataNotFound,
   invalidValidation,
   accessDenied,
+  locationPermissionDenied,
+  locationServiceDisabled,
 }
 
 enum DeliveryResult {

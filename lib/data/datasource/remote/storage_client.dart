@@ -18,6 +18,6 @@ class StorageClient {
       '/storage/upload',
       data: formData,
     );
-    return response.data['url'];
+    return response.data['image_url'];
   }
 }
