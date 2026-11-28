@@ -38,6 +38,12 @@ class ProofDeliveryCubit extends Cubit<ProofDeliveryState> {
     }
   }
 
+  void changeDeliveryResult(DeliveryResult selectedDeliveryResult) {
+    final currentDeliveryResult = state.deliveryResult;
+    if (currentDeliveryResult == selectedDeliveryResult) return;
+    emit(state.copyWith(deliveryResult: selectedDeliveryResult));
+  }
+
   void deleteOrderPhoto(String orderPhotoUrl) {
     final updatedList = List<String>.from(state.orderPhotos)
       ..remove(orderPhotoUrl);

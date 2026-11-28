@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:smart_courier_assistant_app/feature/proof_delivery/cubit/proof_delivery_cubit.dart';
+import 'package:smart_courier_assistant_app/localization/generated/l10n.dart';
 
 class EmptiesCounterSection extends StatelessWidget {
   const EmptiesCounterSection({super.key});
@@ -11,7 +12,7 @@ class EmptiesCounterSection extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         Text(
-          'Collected empties',
+          S.of(context).collectedEmpties,
           style: Theme.of(context).textTheme.labelLarge,
         ),
         const Row(

@@ -135,5 +135,10 @@
   "emailAlreadyVerified": "Пошта вже підтверджена",
   "verificationCodeSent": "Код підтвердження надіслано повторно",
   "emailVerifiedSuccessfully": "Пошту успішно підтверджено",
-  "bottleQuantityText": "Кількість бутилів"
+  "bottleQuantityText": "Кількість бутилів",
+  "handed": "Вручено",
+  "atDoor": "У двері",
+  "failed": "Невдало",
+  "collectedEmpties": "Забрав порожніх",
+  "deliveryResult": "Результат доставки"
 }

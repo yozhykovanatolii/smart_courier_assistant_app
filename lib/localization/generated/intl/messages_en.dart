@@ -78,6 +78,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "areYouSureYouWantToLogOut": MessageLookupByLibrary.simpleMessage(
       "Are you sure you want to log out?",
     ),
+    "atDoor": MessageLookupByLibrary.simpleMessage("At door"),
     "atRisk": MessageLookupByLibrary.simpleMessage("At risk"),
     "bottleQuantityText": MessageLookupByLibrary.simpleMessage(
       "Bottle quantity",
@@ -92,6 +93,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "client": MessageLookupByLibrary.simpleMessage("Client"),
     "clientFullNamePdfText": m0,
     "clientPhoneNumberPdfText": m1,
+    "collectedEmpties": MessageLookupByLibrary.simpleMessage(
+      "Collected empties",
+    ),
     "comment": MessageLookupByLibrary.simpleMessage("Comment"),
     "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
     "contactPhone": MessageLookupByLibrary.simpleMessage("Contact Phone"),
@@ -106,6 +110,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "delayed": MessageLookupByLibrary.simpleMessage("Delayed"),
     "deletingOrder": MessageLookupByLibrary.simpleMessage("Deleting order"),
     "deliverByEtaAndRisk": m2,
+    "deliveryResult": MessageLookupByLibrary.simpleMessage("Delivery result"),
     "deliveryRiskPdfText": m3,
     "didntReceiveCode": MessageLookupByLibrary.simpleMessage(
       "Didn\'t receive the code?",
@@ -142,6 +147,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterYourEmailAndPasswordToLogIn": MessageLookupByLibrary.simpleMessage(
       "Enter your email and password to log in",
     ),
+    "failed": MessageLookupByLibrary.simpleMessage("Failed"),
     "failedCalculateOptimalRoute": MessageLookupByLibrary.simpleMessage(
       "Failed calculate optimal route. Try again.",
     ),
@@ -154,6 +160,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "fullNameInvalidFormat": MessageLookupByLibrary.simpleMessage(
       "Full name must not contain special characters.",
     ),
+    "handed": MessageLookupByLibrary.simpleMessage("Handed"),
     "invalidCredential": MessageLookupByLibrary.simpleMessage(
       "Invalid credential.",
     ),

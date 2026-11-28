@@ -80,6 +80,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "areYouSureYouWantToLogOut": MessageLookupByLibrary.simpleMessage(
       "Ви впевнені, що хочете вийти?",
     ),
+    "atDoor": MessageLookupByLibrary.simpleMessage("У двері"),
     "atRisk": MessageLookupByLibrary.simpleMessage("Під ризиком"),
     "bottleQuantityText": MessageLookupByLibrary.simpleMessage(
       "Кількість бутилів",
@@ -94,6 +95,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "client": MessageLookupByLibrary.simpleMessage("Клієнт"),
     "clientFullNamePdfText": m0,
     "clientPhoneNumberPdfText": m1,
+    "collectedEmpties": MessageLookupByLibrary.simpleMessage("Забрав порожніх"),
     "comment": MessageLookupByLibrary.simpleMessage("Коментарій"),
     "confirm": MessageLookupByLibrary.simpleMessage("Підтвердити"),
     "contactPhone": MessageLookupByLibrary.simpleMessage("Номер телефону"),
@@ -112,6 +114,9 @@ class MessageLookup extends MessageLookupByLibrary {
       "Видалити замовлення",
     ),
     "deliverByEtaAndRisk": m2,
+    "deliveryResult": MessageLookupByLibrary.simpleMessage(
+      "Результат доставки",
+    ),
     "deliveryRiskPdfText": m3,
     "didntReceiveCode": MessageLookupByLibrary.simpleMessage(
       "Не отримали код?",
@@ -150,6 +155,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "enterYourEmailAndPasswordToLogIn": MessageLookupByLibrary.simpleMessage(
       "Введіть свою пошту та пароль для входу",
     ),
+    "failed": MessageLookupByLibrary.simpleMessage("Невдало"),
     "failedCalculateOptimalRoute": MessageLookupByLibrary.simpleMessage(
       "Не вдалося розрахувати оптимальний маршрут. Спробуйте ще раз.",
     ),
@@ -162,6 +168,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "fullNameInvalidFormat": MessageLookupByLibrary.simpleMessage(
       "Повне ім\'я не повинно містити спеціальних символів.",
     ),
+    "handed": MessageLookupByLibrary.simpleMessage("Вручено"),
     "invalidCredential": MessageLookupByLibrary.simpleMessage(
       "Недійсні облікові дані.",
     ),

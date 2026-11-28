@@ -136,5 +136,10 @@
   "emailAlreadyVerified": "Email is already verified",
   "verificationCodeSent": "Verification code has been resent",
   "emailVerifiedSuccessfully": "Email verified successfully",
-  "bottleQuantityText": "Bottle quantity"
+  "bottleQuantityText": "Bottle quantity",
+  "handed": "Handed",
+  "atDoor": "At door",
+  "failed": "Failed",
+  "collectedEmpties": "Collected empties",
+  "deliveryResult": "Delivery result"
 }

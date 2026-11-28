@@ -102,7 +102,7 @@ class _ProofDeliveryView extends StatelessWidget {
                       const EmptiesCounterSection(),
                       const SizedBox(height: 20),
                       Text(
-                        'Delivery result',
+                        l10n.deliveryResult,
                         style: labelLargeStyle,
                       ),
                       const SizedBox(height: 15),
