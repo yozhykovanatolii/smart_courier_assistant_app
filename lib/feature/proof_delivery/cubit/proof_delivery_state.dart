@@ -1,5 +1,4 @@
 import 'package:formz/formz.dart';
-import 'package:smart_courier_assistant_app/validation/courier_comment_validator.dart';
 
 enum ProofDeliveryErrorType {
   invalidCredentials,
@@ -11,13 +10,13 @@ enum ProofDeliveryErrorType {
 }
 
 class ProofDeliveryState {
-  final CourierCommentValidator courierCommentValidator;
+  final int emptiesCollected;
   final List<String> orderPhotos;
   final FormzSubmissionStatus formStatus;
   final ProofDeliveryErrorType? deliveryErrorType;
 
   ProofDeliveryState({
-    required this.courierCommentValidator,
+    required this.emptiesCollected,
     required this.orderPhotos,
     required this.formStatus,
     this.deliveryErrorType,
@@ -25,25 +24,24 @@ class ProofDeliveryState {
 
   factory ProofDeliveryState.initial() {
     return ProofDeliveryState(
-      courierCommentValidator: const CourierCommentValidator.pure(),
+      emptiesCollected: 2,
       orderPhotos: [],
       formStatus: FormzSubmissionStatus.initial,
     );
   }
 
   bool get isValid {
-    return Formz.validate([courierCommentValidator]) && orderPhotos.isNotEmpty;
+    return orderPhotos.isNotEmpty;
   }
 
   ProofDeliveryState copyWith({
-    CourierCommentValidator? courierCommentValidator,
+    int? emptiesCollected,
     List<String>? orderPhotos,
     FormzSubmissionStatus? formStatus,
     ProofDeliveryErrorType? deliveryErrorType,
   }) {
     return ProofDeliveryState(
-      courierCommentValidator:
-          courierCommentValidator ?? this.courierCommentValidator,
+      emptiesCollected: emptiesCollected ?? this.emptiesCollected,
       orderPhotos: orderPhotos ?? this.orderPhotos,
       formStatus: formStatus ?? this.formStatus,
       deliveryErrorType: deliveryErrorType ?? this.deliveryErrorType,

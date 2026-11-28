@@ -8,7 +8,6 @@ import 'package:smart_courier_assistant_app/exceptions/invalid_validation_except
 import 'package:smart_courier_assistant_app/exceptions/permission_deny_exception.dart';
 import 'package:smart_courier_assistant_app/exceptions/photo_not_selected_exception.dart';
 import 'package:smart_courier_assistant_app/feature/proof_delivery/cubit/proof_delivery_state.dart';
-import 'package:smart_courier_assistant_app/validation/courier_comment_validator.dart';
 
 class ProofDeliveryCubit extends Cubit<ProofDeliveryState> {
   final OrderRepository _orderRepository;
@@ -45,14 +44,15 @@ class ProofDeliveryCubit extends Cubit<ProofDeliveryState> {
     emit(state.copyWith(orderPhotos: updatedList));
   }
 
-  void editCourierComment(String courierComment) {
-    emit(
-      state.copyWith(
-        courierCommentValidator: CourierCommentValidator.dirty(
-          courierComment: courierComment,
-        ),
-      ),
-    );
+  void increaseEmptiesCollected() {
+    final currentEmptiesCollected = state.emptiesCollected;
+    emit(state.copyWith(emptiesCollected: currentEmptiesCollected + 1));
+  }
+
+  void decreaseEmptiesCollected() {
+    final currentEmptiesCollected = state.emptiesCollected;
+    if (currentEmptiesCollected <= 1) return;
+    emit(state.copyWith(emptiesCollected: currentEmptiesCollected - 1));
   }
 
   Future<void> confirmDelivery(String orderId) async {
@@ -60,7 +60,7 @@ class ProofDeliveryCubit extends Cubit<ProofDeliveryState> {
     try {
       await _orderRepository.createOrderProofOfDelivery(
         orderId,
-        state.courierCommentValidator.value,
+        '',
         state.orderPhotos,
       );
       emit(state.copyWith(formStatus: FormzSubmissionStatus.success));

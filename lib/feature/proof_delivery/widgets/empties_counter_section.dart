@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:smart_courier_assistant_app/feature/proof_delivery/cubit/proof_delivery_cubit.dart';
 
 class EmptiesCounterSection extends StatelessWidget {
   const EmptiesCounterSection({super.key});
@@ -33,8 +35,12 @@ class _CounterResultSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final emptiesCollected = context.select(
+      (ProofDeliveryCubit proofDeliveryCubit) =>
+          proofDeliveryCubit.state.emptiesCollected,
+    );
     return Text(
-      '2',
+      '$emptiesCollected',
       style: TextStyle(
         fontSize: MediaQuery.textScalerOf(context).scale(18),
         fontWeight: FontWeight.w500,
@@ -52,8 +58,13 @@ class _QuantityActionButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final proofDeliveryCubit = context.read<ProofDeliveryCubit>();
     return FloatingActionButton.small(
-      onPressed: () {},
+      onPressed: () {
+        isIncreasing
+            ? proofDeliveryCubit.increaseEmptiesCollected()
+            : proofDeliveryCubit.decreaseEmptiesCollected();
+      },
       backgroundColor: Colors.white,
       foregroundColor: Colors.black,
       child: Icon(isIncreasing ? Icons.add : Icons.remove),
