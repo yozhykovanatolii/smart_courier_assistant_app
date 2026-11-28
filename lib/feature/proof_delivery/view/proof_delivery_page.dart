@@ -99,12 +99,14 @@ class _ProofDeliveryView extends StatelessWidget {
                 Expanded(
                   child: ListView(
                     children: [
+                      const EmptiesCounterSection(),
+                      const SizedBox(height: 20),
                       Text(
-                        l10n.comment,
+                        'Delivery result',
                         style: labelLargeStyle,
                       ),
-                      const SizedBox(height: 5),
-                      const CommentTextField(),
+                      const SizedBox(height: 15),
+                      const DeliveryResultListView(),
                       const SizedBox(height: 20),
                       Text(
                         l10n.photo,
