@@ -142,16 +142,14 @@ class _OrderCardContent extends StatelessWidget {
                   width: 1.5,
                 ),
                 textColor: Colors.green,
-                onPressed: order.deliveryRisk == DeliveryRisk.unknown
-                    ? null
-                    : () {
-                        UiHelper.showModalSheet(
-                          context,
-                          ScaffoldMessenger(
-                            child: ProofDeliveryPage(orderId: order.id),
-                          ),
-                        );
-                      },
+                onPressed: () {
+                  UiHelper.showModalSheet(
+                    context,
+                    ScaffoldMessenger(
+                      child: ProofDeliveryPage(orderId: order.id),
+                    ),
+                  );
+                },
               ),
             ),
             Expanded(

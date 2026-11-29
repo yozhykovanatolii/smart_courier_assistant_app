@@ -1,3 +1,5 @@
+import 'package:smart_courier_assistant_app/data/models/api/proof_delivery_info_model.dart';
+
 class OrderInfoModel {
   final int id;
   final String clientFullName;
@@ -11,6 +13,7 @@ class OrderInfoModel {
   final String deliveryRisk;
   final String status;
   final int orderIndex;
+  final ProofDeliveryInfoModel? proofDeliveryInfoModel;
 
   OrderInfoModel({
     required this.id,
@@ -25,6 +28,7 @@ class OrderInfoModel {
     required this.deliveryRisk,
     required this.status,
     required this.orderIndex,
+    this.proofDeliveryInfoModel,
   });
 
   Map<String, dynamic> toMap() {
@@ -58,6 +62,9 @@ class OrderInfoModel {
       deliveryRisk: json['delivery_risk'] as String,
       status: json['status'] as String,
       orderIndex: json['order_index'] as int,
+      proofDeliveryInfoModel: json['proof_delivery'] != null
+          ? ProofDeliveryInfoModel.fromJson(json['proof_delivery'])
+          : null,
     );
   }
 }
