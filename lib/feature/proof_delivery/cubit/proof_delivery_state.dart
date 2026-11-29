@@ -1,5 +1,4 @@
 import 'package:formz/formz.dart';
-import 'package:smart_courier_assistant_app/validation/courier_comment_validator.dart';
 
 enum ProofDeliveryErrorType {
   invalidCredentials,
@@ -8,16 +7,26 @@ enum ProofDeliveryErrorType {
   dataNotFound,
   invalidValidation,
   accessDenied,
+  locationPermissionDenied,
+  locationServiceDisabled,
+}
+
+enum DeliveryResult {
+  handed,
+  atDoor,
+  failed,
 }
 
 class ProofDeliveryState {
-  final CourierCommentValidator courierCommentValidator;
+  final int emptiesCollected;
+  final DeliveryResult deliveryResult;
   final List<String> orderPhotos;
   final FormzSubmissionStatus formStatus;
   final ProofDeliveryErrorType? deliveryErrorType;
 
   ProofDeliveryState({
-    required this.courierCommentValidator,
+    required this.emptiesCollected,
+    required this.deliveryResult,
     required this.orderPhotos,
     required this.formStatus,
     this.deliveryErrorType,
@@ -25,25 +34,27 @@ class ProofDeliveryState {
 
   factory ProofDeliveryState.initial() {
     return ProofDeliveryState(
-      courierCommentValidator: const CourierCommentValidator.pure(),
+      emptiesCollected: 2,
+      deliveryResult: DeliveryResult.handed,
       orderPhotos: [],
       formStatus: FormzSubmissionStatus.initial,
     );
   }
 
   bool get isValid {
-    return Formz.validate([courierCommentValidator]) && orderPhotos.isNotEmpty;
+    return orderPhotos.isNotEmpty;
   }
 
   ProofDeliveryState copyWith({
-    CourierCommentValidator? courierCommentValidator,
+    int? emptiesCollected,
+    DeliveryResult? deliveryResult,
     List<String>? orderPhotos,
     FormzSubmissionStatus? formStatus,
     ProofDeliveryErrorType? deliveryErrorType,
   }) {
     return ProofDeliveryState(
-      courierCommentValidator:
-          courierCommentValidator ?? this.courierCommentValidator,
+      emptiesCollected: emptiesCollected ?? this.emptiesCollected,
+      deliveryResult: deliveryResult ?? this.deliveryResult,
       orderPhotos: orderPhotos ?? this.orderPhotos,
       formStatus: formStatus ?? this.formStatus,
       deliveryErrorType: deliveryErrorType ?? this.deliveryErrorType,

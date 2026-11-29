@@ -153,12 +153,18 @@ class OrderClient {
 
   Future<void> proofDeliveryOfOrder(
     String orderId,
-    String courierComment,
+    int entiesCollected,
     List<String> orderPhotos,
+    double latitude,
+    double longitude,
+    String deliveryResult,
   ) async {
-    final orderDeliveryProof = OrderDeliveryProofRequest.initial(
-      courierComment,
-      orderPhotos,
+    final orderDeliveryProof = OrderDeliveryProofRequest(
+      latitude: latitude,
+      longitude: longitude,
+      entiesCollected: entiesCollected,
+      orderPhotos: orderPhotos,
+      deliveryResult: deliveryResult,
     );
     try {
       await _dio.patch(

@@ -99,12 +99,14 @@ class _ProofDeliveryView extends StatelessWidget {
                 Expanded(
                   child: ListView(
                     children: [
+                      const EmptiesCounterSection(),
+                      const SizedBox(height: 20),
                       Text(
-                        l10n.comment,
+                        l10n.deliveryResult,
                         style: labelLargeStyle,
                       ),
-                      const SizedBox(height: 5),
-                      const CommentTextField(),
+                      const SizedBox(height: 15),
+                      const DeliveryResultListView(),
                       const SizedBox(height: 20),
                       Text(
                         l10n.photo,
@@ -148,6 +150,10 @@ class _ProofDeliveryView extends StatelessWidget {
         return l10n.accessDenied;
       case ProofDeliveryErrorType.dataNotFound:
         return l10n.dataNotFound;
+      case ProofDeliveryErrorType.locationPermissionDenied:
+        return l10n.locationPermissionDenied;
+      case ProofDeliveryErrorType.locationServiceDisabled:
+        return l10n.locationServiceDisabled;
     }
   }
 }

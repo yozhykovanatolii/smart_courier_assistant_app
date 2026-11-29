@@ -22,7 +22,7 @@ class BottleQuantinySection extends StatelessWidget {
             _QuantityActionButton(
               isIncreasing: false,
             ),
-            _DistanceResultSection(),
+            _CounterResultSection(),
             _QuantityActionButton(),
           ],
         ),
@@ -31,8 +31,8 @@ class BottleQuantinySection extends StatelessWidget {
   }
 }
 
-class _DistanceResultSection extends StatelessWidget {
-  const _DistanceResultSection();
+class _CounterResultSection extends StatelessWidget {
+  const _CounterResultSection();
 
   @override
   Widget build(BuildContext context) {

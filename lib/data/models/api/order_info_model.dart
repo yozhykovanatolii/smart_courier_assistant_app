@@ -10,9 +10,6 @@ class OrderInfoModel {
   final DateTime deliveryBy;
   final String deliveryRisk;
   final String status;
-  final String? courierComment;
-  final DateTime? confirmedAt;
-  final List<String>? orderPhotosUrl;
   final int orderIndex;
 
   OrderInfoModel({
@@ -28,9 +25,6 @@ class OrderInfoModel {
     required this.deliveryRisk,
     required this.status,
     required this.orderIndex,
-    this.courierComment,
-    this.confirmedAt,
-    this.orderPhotosUrl,
   });
 
   Map<String, dynamic> toMap() {
@@ -46,9 +40,6 @@ class OrderInfoModel {
       'delivery_by': deliveryBy.millisecondsSinceEpoch,
       'delivery_risk': deliveryRisk,
       'status': status,
-      'courier_comment': courierComment,
-      'confirmed_at': confirmedAt?.millisecondsSinceEpoch,
-      'order_photos_url': orderPhotosUrl,
       'order_index': orderIndex,
     };
   }
@@ -67,15 +58,6 @@ class OrderInfoModel {
       deliveryRisk: json['delivery_risk'] as String,
       status: json['status'] as String,
       orderIndex: json['order_index'] as int,
-      courierComment: json['courier_comment'] != null
-          ? json['courier_comment'] as String
-          : null,
-      confirmedAt: json['confirmed_at'] != null
-          ? DateTime.parse(json['confirmed_at'] as String)
-          : null,
-      orderPhotosUrl: json['order_photos_url'] != null
-          ? List<String>.from((json['order_photos_url'] as List<String>))
-          : null,
     );
   }
 }

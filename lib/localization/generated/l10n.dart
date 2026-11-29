@@ -1258,6 +1258,41 @@ class S {
       args: [],
     );
   }
+
+  /// `Handed`
+  String get handed {
+    return Intl.message('Handed', name: 'handed', desc: '', args: []);
+  }
+
+  /// `At door`
+  String get atDoor {
+    return Intl.message('At door', name: 'atDoor', desc: '', args: []);
+  }
+
+  /// `Failed`
+  String get failed {
+    return Intl.message('Failed', name: 'failed', desc: '', args: []);
+  }
+
+  /// `Collected empties`
+  String get collectedEmpties {
+    return Intl.message(
+      'Collected empties',
+      name: 'collectedEmpties',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delivery result`
+  String get deliveryResult {
+    return Intl.message(
+      'Delivery result',
+      name: 'deliveryResult',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<S> {
