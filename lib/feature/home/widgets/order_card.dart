@@ -142,14 +142,16 @@ class _OrderCardContent extends StatelessWidget {
                   width: 1.5,
                 ),
                 textColor: Colors.green,
-                onPressed: () {
-                  UiHelper.showModalSheet(
-                    context,
-                    ScaffoldMessenger(
-                      child: ProofDeliveryPage(orderId: order.id),
-                    ),
-                  );
-                },
+                onPressed: order.deliveryRisk == DeliveryRisk.unknown
+                    ? null
+                    : () {
+                        UiHelper.showModalSheet(
+                          context,
+                          ScaffoldMessenger(
+                            child: ProofDeliveryPage(orderId: order.id),
+                          ),
+                        );
+                      },
               ),
             ),
             Expanded(
@@ -208,7 +210,7 @@ class _CardHeaderSection extends StatelessWidget {
           ),
         ),
         GestureDetector(
-          onTap: order.status == 'Delivered'
+          onTap: order.status == OrderStatus.delivered
               ? null
               : () {
                   UiHelper.showModalSheet(

@@ -1,6 +1,6 @@
 enum DeliveryResult {
   handed('handed'),
-  onTime('left_at_door'),
+  atDoor('left_at_door'),
   failed('failed');
 
   final String text;

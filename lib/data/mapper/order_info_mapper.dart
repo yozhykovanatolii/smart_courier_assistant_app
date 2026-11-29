@@ -23,7 +23,7 @@ class OrderInfoMapper {
       deliveryBy: orderModel.deliveryBy,
       deliveryRisk: _mapFromText(orderModel.deliveryRisk),
       proofDeliveryEntity: proofDeliveryEntity,
-      status: orderModel.status,
+      status: _mapStatusFromText(orderModel.status),
       orderIndex: orderModel.orderIndex,
     );
   }
@@ -44,9 +44,16 @@ class OrderInfoMapper {
       plannedEta: order.plannedEta,
       deliveryBy: order.deliveryBy,
       deliveryRisk: order.deliveryRisk.text,
-      status: order.status,
+      status: order.status.statusText,
       orderIndex: order.orderIndex,
       proofDeliveryInfoModel: proofDeliveryModel,
+    );
+  }
+
+  static OrderStatus _mapStatusFromText(String textStatus) {
+    return OrderStatus.values.firstWhere(
+      (status) => status.statusText == textStatus,
+      orElse: () => OrderStatus.active,
     );
   }
 

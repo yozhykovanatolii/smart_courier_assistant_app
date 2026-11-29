@@ -20,12 +20,17 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'uk';
 
-  static String m0(Object clientFullName) => "Клієнт: ${clientFullName}";
+  static String m0(Object bottleQuantity) =>
+      "Пляшки для доставки: ${bottleQuantity}";
 
-  static String m1(Object clientPhoneNumber) =>
+  static String m1(Object clientFullName) => "Клієнт: ${clientFullName}";
+
+  static String m2(Object clientPhoneNumber) =>
       "Номер телефону: ${clientPhoneNumber}";
 
-  static String m2(
+  static String m3(Object confirmedAt) => "Час підтвердження: ${confirmedAt}";
+
+  static String m4(
     Object deliverByHour,
     Object deliverByMinute,
     Object plannedEtaHour,
@@ -34,31 +39,40 @@ class MessageLookup extends MessageLookupByLibrary {
   ) =>
       "Доставити до ${deliverByHour}:${deliverByMinute} • ETA ${plannedEtaHour}:${plannedEtaMinute} • ${deliveryRisk}";
 
-  static String m3(Object orderDeliveryRisk) =>
+  static String m5(Object latitude, Object longitude) =>
+      "Координати доставки: ${latitude}, ${longitude}";
+
+  static String m6(Object orderDeliveryRisk) =>
       "Ризик доставки: ${orderDeliveryRisk}";
 
-  static String m4(Object orderAddress) => "Адреса: ${orderAddress}";
+  static String m7(Object entiesCollected) =>
+      "Порожню тару зібрано: ${entiesCollected}";
 
-  static String m5(Object orderDeliverBy) => "Доставити до: ${orderDeliverBy}";
+  static String m8(Object orderAddress) => "Адреса: ${orderAddress}";
 
-  static String m6(Object orderId) => "Замовлення #${orderId}";
+  static String m9(Object orderDeliverBy) => "Доставити до: ${orderDeliverBy}";
 
-  static String m7(Object orderPlannedEta) =>
+  static String m10(Object orderId) => "Замовлення #${orderId}";
+
+  static String m11(Object orderPlannedEta) =>
       "Запланована ETA: ${orderPlannedEta}";
 
-  static String m8(Object orderStatus) => "Статус: ${orderStatus}";
+  static String m12(Object orderStatus) => "Статус: ${orderStatus}";
 
-  static String m9(Object ordersCount, Object delayedOrdersCount) =>
+  static String m13(Object ordersCount, Object delayedOrdersCount) =>
       "📦 ${ordersCount} замовлень | ⚠️ ${delayedOrdersCount} затримані";
 
-  static String m10(Object delayedOrdersAmount) =>
+  static String m14(Object deliveryResult) =>
+      "Результат доставки: ${deliveryResult}";
+
+  static String m15(Object delayedOrdersAmount) =>
       "${delayedOrdersAmount} затримані";
 
-  static String m11(Object routeId) => "Маршрут #${routeId}";
+  static String m16(Object routeId) => "Маршрут #${routeId}";
 
-  static String m12(Object ordersAmount) => "${ordersAmount} замовлень";
+  static String m17(Object ordersAmount) => "${ordersAmount} замовлень";
 
-  static String m13(Object email) => "We sent a 6-digit code to ${email}";
+  static String m18(Object email) => "We sent a 6-digit code to ${email}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -67,6 +81,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Обліковий запис існує з іншими обліковими даними.",
         ),
+    "active": MessageLookupByLibrary.simpleMessage("Активний"),
     "address": MessageLookupByLibrary.simpleMessage("Адреса"),
     "addressEmpty": MessageLookupByLibrary.simpleMessage(
       "Адреса замовлення не повинна бути пустою.",
@@ -85,6 +100,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bottleQuantityText": MessageLookupByLibrary.simpleMessage(
       "Кількість бутилів",
     ),
+    "bottlesForDelivery": m0,
     "call": MessageLookupByLibrary.simpleMessage("📞 Виклик"),
     "callUnavailable": MessageLookupByLibrary.simpleMessage(
       "Виклик недоступний. Спробуйте ще раз.",
@@ -93,11 +109,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "category": MessageLookupByLibrary.simpleMessage("Категорії"),
     "chat": MessageLookupByLibrary.simpleMessage("💬 Чат"),
     "client": MessageLookupByLibrary.simpleMessage("Клієнт"),
-    "clientFullNamePdfText": m0,
-    "clientPhoneNumberPdfText": m1,
+    "clientFullNamePdfText": m1,
+    "clientPhoneNumberPdfText": m2,
     "collectedEmpties": MessageLookupByLibrary.simpleMessage("Забрав порожніх"),
     "comment": MessageLookupByLibrary.simpleMessage("Коментарій"),
     "confirm": MessageLookupByLibrary.simpleMessage("Підтвердити"),
+    "confirmationTime": m3,
     "contactPhone": MessageLookupByLibrary.simpleMessage("Номер телефону"),
     "continueWithGoogle": MessageLookupByLibrary.simpleMessage(
       "Увійти через Google",
@@ -113,11 +130,19 @@ class MessageLookup extends MessageLookupByLibrary {
     "deletingOrder": MessageLookupByLibrary.simpleMessage(
       "Видалити замовлення",
     ),
-    "deliverByEtaAndRisk": m2,
+    "deliverByEtaAndRisk": m4,
+    "delivered": MessageLookupByLibrary.simpleMessage("Доставлено"),
+    "deliveryConfirmation": MessageLookupByLibrary.simpleMessage(
+      "Підтвердження доставки",
+    ),
+    "deliveryCoordinates": m5,
+    "deliveryPhotos": MessageLookupByLibrary.simpleMessage(
+      "Фотографії доставки:",
+    ),
     "deliveryResult": MessageLookupByLibrary.simpleMessage(
       "Результат доставки",
     ),
-    "deliveryRiskPdfText": m3,
+    "deliveryRiskPdfText": m6,
     "didntReceiveCode": MessageLookupByLibrary.simpleMessage(
       "Не отримали код?",
     ),
@@ -145,6 +170,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "emailVerifiedSuccessfully": MessageLookupByLibrary.simpleMessage(
       "Пошту успішно підтверджено",
+    ),
+    "emptyContainersCollected": m7,
+    "emptyDeliveryConfirmation": MessageLookupByLibrary.simpleMessage(
+      "Підтвердження доставки ще не додано (замовлення опрацьовується).",
     ),
     "enterComment": MessageLookupByLibrary.simpleMessage(
       "Введіть коментарій...",
@@ -212,13 +241,16 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "optimizeRoute": MessageLookupByLibrary.simpleMessage("Оптимізувати"),
     "or": MessageLookupByLibrary.simpleMessage("Або"),
-    "orderAddressPdfText": m4,
-    "orderDeliverByPdfText": m5,
-    "orderId": m6,
-    "orderPlannedEtaPdfText": m7,
-    "orderStatusPdfText": m8,
+    "orderAddressPdfText": m8,
+    "orderDeliverByPdfText": m9,
+    "orderId": m10,
+    "orderInformation": MessageLookupByLibrary.simpleMessage(
+      "Інформація про замовлення",
+    ),
+    "orderPlannedEtaPdfText": m11,
+    "orderStatusPdfText": m12,
     "orders": MessageLookupByLibrary.simpleMessage("Замовлення"),
-    "ordersAndDelayedOrdersCount": m9,
+    "ordersAndDelayedOrdersCount": m13,
     "ordersNotFound": MessageLookupByLibrary.simpleMessage(
       "Замовлення не знайдено",
     ),
@@ -273,16 +305,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "resetPasswordErrorUnknown": MessageLookupByLibrary.simpleMessage(
       "Сталася невідома помилка скидання пароля.",
     ),
-    "routeDelayedOrdersCount": m10,
+    "resultDelivery": m14,
+    "routeDelayedOrdersCount": m15,
     "routeDetail": MessageLookupByLibrary.simpleMessage("Деталі маршруту"),
-    "routeIdText": m11,
+    "routeIdText": m16,
     "routeNotFound": MessageLookupByLibrary.simpleMessage(
       "Маршрут не знайдено",
     ),
     "routeOptimizationInProgress": MessageLookupByLibrary.simpleMessage(
       "Триває оптимізація маршруту. Будь ласка, зачекайте кілька хвилин.",
     ),
-    "routeOrdersCount": m12,
+    "routeOrdersCount": m17,
     "routesWereNotFound": MessageLookupByLibrary.simpleMessage(
       "Маршрути не були знайдені",
     ),
@@ -291,7 +324,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectLanguage": MessageLookupByLibrary.simpleMessage(
       "Виберіть мову, якою вам найзручніше користуватися застосунком.",
     ),
-    "sentCodeToEmail": m13,
+    "sentCodeToEmail": m18,
     "settings": MessageLookupByLibrary.simpleMessage("Налаштування"),
     "signInToYourAccount": MessageLookupByLibrary.simpleMessage(
       "Увійдіть до свого облікового запису",

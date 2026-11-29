@@ -947,10 +947,10 @@ class S {
     );
   }
 
-  /// `Order {orderId}`
+  /// `Order #{orderId}`
   String orderId(Object orderId) {
     return Intl.message(
-      'Order $orderId',
+      'Order #$orderId',
       name: 'orderId',
       desc: '',
       args: [orderId],
@@ -1292,6 +1292,106 @@ class S {
       desc: '',
       args: [],
     );
+  }
+
+  /// `Order Information`
+  String get orderInformation {
+    return Intl.message(
+      'Order Information',
+      name: 'orderInformation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Bottles for delivery: {bottleQuantity}`
+  String bottlesForDelivery(Object bottleQuantity) {
+    return Intl.message(
+      'Bottles for delivery: $bottleQuantity',
+      name: 'bottlesForDelivery',
+      desc: '',
+      args: [bottleQuantity],
+    );
+  }
+
+  /// `Delivery confirmation`
+  String get deliveryConfirmation {
+    return Intl.message(
+      'Delivery confirmation',
+      name: 'deliveryConfirmation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delivery result: {deliveryResult}`
+  String resultDelivery(Object deliveryResult) {
+    return Intl.message(
+      'Delivery result: $deliveryResult',
+      name: 'resultDelivery',
+      desc: '',
+      args: [deliveryResult],
+    );
+  }
+
+  /// `Empty containers collected: {entiesCollected}`
+  String emptyContainersCollected(Object entiesCollected) {
+    return Intl.message(
+      'Empty containers collected: $entiesCollected',
+      name: 'emptyContainersCollected',
+      desc: '',
+      args: [entiesCollected],
+    );
+  }
+
+  /// `Confirmation time: {confirmedAt}`
+  String confirmationTime(Object confirmedAt) {
+    return Intl.message(
+      'Confirmation time: $confirmedAt',
+      name: 'confirmationTime',
+      desc: '',
+      args: [confirmedAt],
+    );
+  }
+
+  /// `Delivery coordinates: {latitude}, {longitude}`
+  String deliveryCoordinates(Object latitude, Object longitude) {
+    return Intl.message(
+      'Delivery coordinates: $latitude, $longitude',
+      name: 'deliveryCoordinates',
+      desc: '',
+      args: [latitude, longitude],
+    );
+  }
+
+  /// `Delivery photos:`
+  String get deliveryPhotos {
+    return Intl.message(
+      'Delivery photos:',
+      name: 'deliveryPhotos',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delivery confirmation has not yet been added (order is being processed).`
+  String get emptyDeliveryConfirmation {
+    return Intl.message(
+      'Delivery confirmation has not yet been added (order is being processed).',
+      name: 'emptyDeliveryConfirmation',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Active`
+  String get active {
+    return Intl.message('Active', name: 'active', desc: '', args: []);
+  }
+
+  /// `Delivered`
+  String get delivered {
+    return Intl.message('Delivered', name: 'delivered', desc: '', args: []);
   }
 }
 
