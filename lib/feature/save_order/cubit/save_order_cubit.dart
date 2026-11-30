@@ -31,7 +31,7 @@ class SaveOrderCubit extends Cubit<SaveOrderState> {
     emit(
       state.copyWith(
         clientPhoneNumberValidator: PhoneNumberValidator.dirty(
-          phoneNumber: clientPhoneNumber,
+          phoneNumber: '+380$clientPhoneNumber',
         ),
       ),
     );

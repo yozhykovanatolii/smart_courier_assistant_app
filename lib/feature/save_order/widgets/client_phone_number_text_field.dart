@@ -26,7 +26,14 @@ class ClientPhoneNumberTextField extends StatelessWidget {
 
     return AppTextField(
       controller: clientPhoneNumberController,
-      hintText: '+380991234567',
+      leading: Padding(
+        padding: const EdgeInsets.only(left: 12),
+        child: Text(
+          '+380',
+          style: Theme.of(context).textTheme.bodyLarge,
+        ),
+      ),
+      hintText: 'XXXXXXXXX',
       onChanged: context.read<SaveOrderCubit>().setClientPhoneNumber,
       errorMessage: errorMessage,
       keyboardType: TextInputType.phone,

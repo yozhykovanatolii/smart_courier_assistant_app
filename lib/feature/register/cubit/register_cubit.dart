@@ -41,7 +41,7 @@ class RegisterCubit extends Cubit<RegisterState> {
     emit(
       state.copyWith(
         phoneNumberValidator: PhoneNumberValidator.dirty(
-          phoneNumber: phoneNumber,
+          phoneNumber: '+380$phoneNumber',
         ),
       ),
     );
