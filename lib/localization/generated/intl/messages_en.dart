@@ -20,11 +20,16 @@ typedef String MessageIfAbsent(String messageStr, List<dynamic> args);
 class MessageLookup extends MessageLookupByLibrary {
   String get localeName => 'en';
 
-  static String m0(Object clientFullName) => "Client: ${clientFullName}";
+  static String m0(Object bottleQuantity) =>
+      "Bottles for delivery: ${bottleQuantity}";
 
-  static String m1(Object clientPhoneNumber) => "Phone: ${clientPhoneNumber}";
+  static String m1(Object clientFullName) => "Client: ${clientFullName}";
 
-  static String m2(
+  static String m2(Object clientPhoneNumber) => "Phone: ${clientPhoneNumber}";
+
+  static String m3(Object confirmedAt) => "Confirmation time: ${confirmedAt}";
+
+  static String m4(
     Object deliverByHour,
     Object deliverByMinute,
     Object plannedEtaHour,
@@ -33,30 +38,40 @@ class MessageLookup extends MessageLookupByLibrary {
   ) =>
       "Deliver by ${deliverByHour}:${deliverByMinute} • ETA ${plannedEtaHour}:${plannedEtaMinute} • ${deliveryRisk}";
 
-  static String m3(Object orderDeliveryRisk) =>
+  static String m5(Object latitude, Object longitude) =>
+      "Delivery coordinates: ${latitude}, ${longitude}";
+
+  static String m6(Object orderDeliveryRisk) =>
       "Delivery risk: ${orderDeliveryRisk}";
 
-  static String m4(Object orderAddress) => "Address: ${orderAddress}";
+  static String m7(Object entiesCollected) =>
+      "Empty containers collected: ${entiesCollected}";
 
-  static String m5(Object orderDeliverBy) => "Deliver by: ${orderDeliverBy}";
+  static String m8(Object orderAddress) => "Address: ${orderAddress}";
 
-  static String m6(Object orderId) => "Order ${orderId}";
+  static String m9(Object orderDeliverBy) => "Deliver by: ${orderDeliverBy}";
 
-  static String m7(Object orderPlannedEta) => "Planned ETA: ${orderPlannedEta}";
+  static String m10(Object orderId) => "Order #${orderId}";
 
-  static String m8(Object orderStatus) => "Status: ${orderStatus}";
+  static String m11(Object orderPlannedEta) =>
+      "Planned ETA: ${orderPlannedEta}";
 
-  static String m9(Object ordersCount, Object delayedOrdersCount) =>
+  static String m12(Object orderStatus) => "Status: ${orderStatus}";
+
+  static String m13(Object ordersCount, Object delayedOrdersCount) =>
       "📦 ${ordersCount} orders | ⚠️ ${delayedOrdersCount} delayed";
 
-  static String m10(Object delayedOrdersAmount) =>
+  static String m14(Object deliveryResult) =>
+      "Delivery result: ${deliveryResult}";
+
+  static String m15(Object delayedOrdersAmount) =>
       "${delayedOrdersAmount} delayed";
 
-  static String m11(Object routeId) => "Route #${routeId}";
+  static String m16(Object routeId) => "Route #${routeId}";
 
-  static String m12(Object ordersAmount) => "${ordersAmount} orders";
+  static String m17(Object ordersAmount) => "${ordersAmount} orders";
 
-  static String m13(Object email) => "We sent a 6-digit code to ${email}";
+  static String m18(Object email) => "We sent a 6-digit code to ${email}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -65,6 +80,7 @@ class MessageLookup extends MessageLookupByLibrary {
         MessageLookupByLibrary.simpleMessage(
           "Account exists with different credentials.",
         ),
+    "active": MessageLookupByLibrary.simpleMessage("Active"),
     "address": MessageLookupByLibrary.simpleMessage("Address"),
     "addressEmpty": MessageLookupByLibrary.simpleMessage(
       "Address must not be empty.",
@@ -83,6 +99,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "bottleQuantityText": MessageLookupByLibrary.simpleMessage(
       "Bottle quantity",
     ),
+    "bottlesForDelivery": m0,
     "call": MessageLookupByLibrary.simpleMessage("📞 Call"),
     "callUnavailable": MessageLookupByLibrary.simpleMessage(
       "Call is unavailable. Try again.",
@@ -91,13 +108,14 @@ class MessageLookup extends MessageLookupByLibrary {
     "category": MessageLookupByLibrary.simpleMessage("Category"),
     "chat": MessageLookupByLibrary.simpleMessage("💬 Chat"),
     "client": MessageLookupByLibrary.simpleMessage("Client"),
-    "clientFullNamePdfText": m0,
-    "clientPhoneNumberPdfText": m1,
+    "clientFullNamePdfText": m1,
+    "clientPhoneNumberPdfText": m2,
     "collectedEmpties": MessageLookupByLibrary.simpleMessage(
       "Collected empties",
     ),
     "comment": MessageLookupByLibrary.simpleMessage("Comment"),
     "confirm": MessageLookupByLibrary.simpleMessage("Confirm"),
+    "confirmationTime": m3,
     "contactPhone": MessageLookupByLibrary.simpleMessage("Contact Phone"),
     "continueWithGoogle": MessageLookupByLibrary.simpleMessage(
       "Continue with Google",
@@ -109,9 +127,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "dataNotFound": MessageLookupByLibrary.simpleMessage("Data were not found"),
     "delayed": MessageLookupByLibrary.simpleMessage("Delayed"),
     "deletingOrder": MessageLookupByLibrary.simpleMessage("Deleting order"),
-    "deliverByEtaAndRisk": m2,
+    "deliverByEtaAndRisk": m4,
+    "delivered": MessageLookupByLibrary.simpleMessage("Delivered"),
+    "deliveryConfirmation": MessageLookupByLibrary.simpleMessage(
+      "Delivery confirmation",
+    ),
+    "deliveryCoordinates": m5,
+    "deliveryPhotos": MessageLookupByLibrary.simpleMessage("Delivery photos:"),
     "deliveryResult": MessageLookupByLibrary.simpleMessage("Delivery result"),
-    "deliveryRiskPdfText": m3,
+    "deliveryRiskPdfText": m6,
     "didntReceiveCode": MessageLookupByLibrary.simpleMessage(
       "Didn\'t receive the code?",
     ),
@@ -139,6 +163,10 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "emailVerifiedSuccessfully": MessageLookupByLibrary.simpleMessage(
       "Email verified successfully",
+    ),
+    "emptyContainersCollected": m7,
+    "emptyDeliveryConfirmation": MessageLookupByLibrary.simpleMessage(
+      "Delivery confirmation has not yet been added (order is being processed).",
     ),
     "enterComment": MessageLookupByLibrary.simpleMessage("Enter comment..."),
     "enterYourEmailAddress": MessageLookupByLibrary.simpleMessage(
@@ -204,13 +232,16 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "optimizeRoute": MessageLookupByLibrary.simpleMessage("Optimize route"),
     "or": MessageLookupByLibrary.simpleMessage("Or"),
-    "orderAddressPdfText": m4,
-    "orderDeliverByPdfText": m5,
-    "orderId": m6,
-    "orderPlannedEtaPdfText": m7,
-    "orderStatusPdfText": m8,
+    "orderAddressPdfText": m8,
+    "orderDeliverByPdfText": m9,
+    "orderId": m10,
+    "orderInformation": MessageLookupByLibrary.simpleMessage(
+      "Order Information",
+    ),
+    "orderPlannedEtaPdfText": m11,
+    "orderStatusPdfText": m12,
     "orders": MessageLookupByLibrary.simpleMessage("Orders"),
-    "ordersAndDelayedOrdersCount": m9,
+    "ordersAndDelayedOrdersCount": m13,
     "ordersNotFound": MessageLookupByLibrary.simpleMessage(
       "Orders weren\'t found",
     ),
@@ -267,16 +298,17 @@ class MessageLookup extends MessageLookupByLibrary {
     "resetPasswordErrorUnknown": MessageLookupByLibrary.simpleMessage(
       "An unknown reset password exception occurred.",
     ),
-    "routeDelayedOrdersCount": m10,
+    "resultDelivery": m14,
+    "routeDelayedOrdersCount": m15,
     "routeDetail": MessageLookupByLibrary.simpleMessage("Route detail"),
-    "routeIdText": m11,
+    "routeIdText": m16,
     "routeNotFound": MessageLookupByLibrary.simpleMessage(
       "Route was not found",
     ),
     "routeOptimizationInProgress": MessageLookupByLibrary.simpleMessage(
       "Route optimization in progress. Please wait a few minutes.",
     ),
-    "routeOrdersCount": m12,
+    "routeOrdersCount": m17,
     "routeWasNotFound": MessageLookupByLibrary.simpleMessage(
       "Route was not found",
     ),
@@ -288,7 +320,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "selectLanguage": MessageLookupByLibrary.simpleMessage(
       "Select the language that is most convenient for you to use the application in.",
     ),
-    "sentCodeToEmail": m13,
+    "sentCodeToEmail": m18,
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
     "signInToYourAccount": MessageLookupByLibrary.simpleMessage(
       "Sign in to your Account",

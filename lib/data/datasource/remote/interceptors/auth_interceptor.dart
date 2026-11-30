@@ -3,13 +3,10 @@ import 'package:dio/dio.dart';
 import 'package:smart_courier_assistant_app/data/datasource/local/secure_storage.dart';
 import 'package:smart_courier_assistant_app/data/manager/session_manager.dart';
 
-class AuthInterceptor implements Interceptor {
+class AuthInterceptor extends QueuedInterceptor {
   final Dio _dio;
   final SecureStorage _secureStorage;
   final SessionManager _sessionManager;
-
-  bool _isRefreshing = false;
-  Completer<void>? _refreshCompleter;
 
   AuthInterceptor(
     this._dio,
@@ -27,7 +24,6 @@ class AuthInterceptor implements Interceptor {
     }
 
     final accessToken = await _secureStorage.getToken('access');
-
     if (accessToken != null) {
       options.headers['Authorization'] = 'Bearer $accessToken';
     }
@@ -44,106 +40,73 @@ class AuthInterceptor implements Interceptor {
       return handler.next(err);
     }
 
-    final refreshToken = await _secureStorage.getToken('refresh');
-    if (refreshToken == null) {
-      _sessionManager.update(null);
-      return handler.next(err);
-    }
-
     final request = err.requestOptions;
 
-    if (request.extra['retried'] == true) {
+    if (request.extra['retried'] == true || _isRefreshRequest(request)) {
       await _logout();
       return handler.reject(err);
     }
-    if (_isRefreshRequest(request)) {
+
+    final refreshToken = await _secureStorage.getToken('refresh');
+    if (refreshToken == null) {
       await _logout();
       return handler.reject(err);
     }
 
     try {
-      await _refreshToken();
+      final currentAccessToken = await _secureStorage.getToken('access');
+      final requestToken = request.headers['Authorization']
+          ?.toString()
+          .replaceFirst('Bearer ', '');
 
-      final response = await _retryRequest(request);
+      final String tokenToUse;
+      if (currentAccessToken != null && currentAccessToken != requestToken) {
+        tokenToUse = currentAccessToken;
+      } else {
+        tokenToUse = await _updateToken(refreshToken);
+      }
 
+      final response = await _retryRequest(request, tokenToUse);
       return handler.resolve(response);
     } catch (e) {
       await _logout();
-
       return handler.reject(err);
     }
   }
 
-  Future<void> _refreshToken() async {
-    if (!_isRefreshing) {
-      _isRefreshing = true;
-      _refreshCompleter = Completer<void>();
-
-      try {
-        await _updateToken();
-
-        _refreshCompleter!.complete();
-      } catch (e) {
-        _refreshCompleter!.completeError(e);
-
-        rethrow;
-      } finally {
-        _isRefreshing = false;
-        _refreshCompleter = null;
-      }
-    } else {
-      await _refreshCompleter!.future;
-    }
-  }
-
-  Future<void> _updateToken() async {
-    final refreshToken = await _secureStorage.getToken('refresh');
-
-    if (refreshToken == null) {
-      throw Exception('Refresh token is missing');
-    }
-
-    final dio = Dio(
-      BaseOptions(
-        baseUrl: 'http://192.168.1.6:8000',
-      ),
+  Future<String> _updateToken(String refreshToken) async {
+    final refreshDio = Dio(
+      BaseOptions(baseUrl: _dio.options.baseUrl),
     );
 
-    final response = await dio.post(
+    final response = await refreshDio.post(
       '/auth/refresh',
-      queryParameters: {
-        'token': refreshToken,
-      },
+      queryParameters: {'token': refreshToken},
     );
 
     final data = response.data as Map<String, dynamic>;
+    final newAccessToken = data['access_token'] as String;
 
-    await _secureStorage.saveToken(
-      'access',
-      data['access_token'],
-    );
+    await _secureStorage.saveToken('access', newAccessToken);
+    return newAccessToken;
   }
 
   Future<Response<dynamic>> _retryRequest(
     RequestOptions request,
+    String accessToken,
   ) async {
-    final accessToken = await _secureStorage.getToken('access');
-
-    request.extra['retried'] = true;
-
-    return _dio.request(
-      request.path,
-      data: request.data,
-      queryParameters: request.queryParameters,
-      options: Options(
-        method: request.method,
-        headers: {
-          ...request.headers,
-          'Authorization': 'Bearer $accessToken',
-        },
-        extra: request.extra,
-      ),
+    final options = request.copyWith(
+      headers: {
+        ...request.headers,
+        'Authorization': 'Bearer $accessToken',
+      },
+      extra: {
+        ...request.extra,
+        'retried': true,
+      },
     );
+
+    return _dio.fetch(options);
   }
 
   bool _isAuthRequest(RequestOptions options) {
@@ -160,15 +123,6 @@ class AuthInterceptor implements Interceptor {
       _secureStorage.deleteToken('access'),
       _secureStorage.deleteToken('refresh'),
     ]);
-
     _sessionManager.update(null);
-  }
-
-  @override
-  void onResponse(
-    Response response,
-    ResponseInterceptorHandler handler,
-  ) {
-    return handler.next(response);
   }
 }

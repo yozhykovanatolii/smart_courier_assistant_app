@@ -210,7 +210,7 @@ class _CardHeaderSection extends StatelessWidget {
           ),
         ),
         GestureDetector(
-          onTap: order.status == 'Delivered'
+          onTap: order.status == OrderStatus.delivered
               ? null
               : () {
                   UiHelper.showModalSheet(

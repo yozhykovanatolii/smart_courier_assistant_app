@@ -4,8 +4,8 @@ import 'package:smart_courier_assistant_app/ui/theme/app_colors.dart';
 class AppTextField extends StatelessWidget {
   const AppTextField({
     super.key,
-    required this.hintText,
     required this.onChanged,
+    required this.hintText,
     this.errorMessage,
     this.counterText,
     this.keyboardType,
@@ -13,6 +13,7 @@ class AppTextField extends StatelessWidget {
     this.padding,
     this.maxLines = 1,
     this.minLines = 1,
+    this.leading,
     this.obscureText = false,
   });
 
@@ -21,6 +22,7 @@ class AppTextField extends StatelessWidget {
   final int maxLines;
   final int minLines;
   final String hintText;
+  final Widget? leading;
   final ValueChanged<String>? onChanged;
   final String? errorMessage;
   final String? counterText;
@@ -53,16 +55,31 @@ class AppTextField extends StatelessWidget {
               ),
             ],
           ),
-          child: TextField(
-            controller: controller,
-            obscureText: obscureText,
-            cursorColor: AppColors.blue,
-            keyboardType: keyboardType,
-            onChanged: onChanged,
-            obscuringCharacter: '*',
-            maxLines: maxLines,
-            minLines: minLines,
-            decoration: InputDecoration(hintText: hintText),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              ?leading,
+              Expanded(
+                child: TextField(
+                  controller: controller,
+                  style: bodyLargeStyle,
+                  obscureText: obscureText,
+                  cursorColor: AppColors.blue,
+                  keyboardType: keyboardType,
+                  onChanged: onChanged,
+                  obscuringCharacter: '*',
+                  maxLines: maxLines,
+                  minLines: minLines,
+                  decoration: InputDecoration(
+                    hintText: hintText,
+                    contentPadding: leading != null
+                        ? const EdgeInsets.only(left: 1, right: 14)
+                        : null,
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
         if (counterText != null)

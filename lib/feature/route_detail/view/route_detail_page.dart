@@ -86,7 +86,12 @@ class _RouteDetailView extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Text(
-                S.of(context).ordersAndDelayedOrdersCount(10, 2),
+                S
+                    .of(context)
+                    .ordersAndDelayedOrdersCount(
+                      route.ordersCount,
+                      route.delayedOrdersCount,
+                    ),
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                   fontSize: 17,
                 ),

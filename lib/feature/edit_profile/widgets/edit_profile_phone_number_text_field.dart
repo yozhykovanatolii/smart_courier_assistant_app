@@ -26,7 +26,7 @@ class EditProfilePhoneNumberTextField extends StatelessWidget {
 
     return AppTextField(
       controller: controller,
-      hintText: '+380991234567',
+      hintText: '+380502040266',
       onChanged: context.read<EditProfileCubit>().setProfilePhoneNumber,
       errorMessage: errorMessage,
     );

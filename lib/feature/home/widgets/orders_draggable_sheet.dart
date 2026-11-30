@@ -39,7 +39,17 @@ class OrdersDraggableSheet extends StatelessWidget {
                     context,
                     state.errorType,
                   );
-                  return ErrorOrdersSection(errorMessage: errorMessage);
+                  return CustomScrollView(
+                    controller: scrollController,
+                    slivers: [
+                      SliverFillRemaining(
+                        hasScrollBody: false,
+                        child: ErrorOrdersSection(
+                          errorMessage: errorMessage,
+                        ),
+                      ),
+                    ],
+                  );
                 }
                 if (orderStatus == HomeStatus.success) {
                   final activeOrders = state.orders;

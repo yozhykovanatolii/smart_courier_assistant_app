@@ -140,5 +140,16 @@
   "atDoor": "У двері",
   "failed": "Невдало",
   "collectedEmpties": "Забрав порожніх",
-  "deliveryResult": "Результат доставки"
+  "deliveryResult": "Результат доставки",
+  "orderInformation": "Інформація про замовлення",
+  "bottlesForDelivery": "Пляшки для доставки: {bottleQuantity}",
+  "deliveryConfirmation": "Підтвердження доставки",
+  "resultDelivery": "Результат доставки: {deliveryResult}",
+  "emptyContainersCollected": "Порожню тару зібрано: {entiesCollected}",
+  "confirmationTime": "Час підтвердження: {confirmedAt}",
+  "deliveryCoordinates": "Координати доставки: {latitude}, {longitude}",
+  "deliveryPhotos": "Фотографії доставки:",
+  "emptyDeliveryConfirmation": "Підтвердження доставки ще не додано (замовлення опрацьовується).",
+  "active": "Активний",
+  "delivered": "Доставлено"
 }

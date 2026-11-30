@@ -1,9 +1,14 @@
+import 'package:smart_courier_assistant_app/data/mapper/proof_delivery_info_mapper.dart';
 import 'package:smart_courier_assistant_app/data/models/api/order_info_model.dart';
 import 'package:smart_courier_assistant_app/domain/entity/address_entity.dart';
 import 'package:smart_courier_assistant_app/domain/entity/order_entity.dart';
 
 class OrderInfoMapper {
   static OrderEntity toEntity(OrderInfoModel orderModel) {
+    final proofDeliveryEntity = ProofDeliveryInfoMapper.toEntity(
+      orderModel.proofDeliveryInfoModel,
+    );
+
     return OrderEntity(
       id: orderModel.id.toString(),
       clientFullName: orderModel.clientFullName,
@@ -17,13 +22,17 @@ class OrderInfoMapper {
       plannedEta: orderModel.plannedEta,
       deliveryBy: orderModel.deliveryBy,
       deliveryRisk: _mapFromText(orderModel.deliveryRisk),
-      proofDeliveryEntity: null,
-      status: orderModel.status,
+      proofDeliveryEntity: proofDeliveryEntity,
+      status: _mapStatusFromText(orderModel.status),
       orderIndex: orderModel.orderIndex,
     );
   }
 
   static OrderInfoModel fromEntity(OrderEntity order) {
+    final proofDeliveryModel = ProofDeliveryInfoMapper.fromEntity(
+      order.proofDeliveryEntity,
+    );
+
     return OrderInfoModel(
       id: int.parse(order.id),
       clientFullName: order.clientFullName,
@@ -35,8 +44,16 @@ class OrderInfoMapper {
       plannedEta: order.plannedEta,
       deliveryBy: order.deliveryBy,
       deliveryRisk: order.deliveryRisk.text,
-      status: order.status,
+      status: order.status.statusText,
       orderIndex: order.orderIndex,
+      proofDeliveryInfoModel: proofDeliveryModel,
+    );
+  }
+
+  static OrderStatus _mapStatusFromText(String textStatus) {
+    return OrderStatus.values.firstWhere(
+      (status) => status.statusText == textStatus,
+      orElse: () => OrderStatus.active,
     );
   }
 

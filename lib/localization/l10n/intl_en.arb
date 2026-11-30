@@ -106,7 +106,7 @@
   "routeDetail": "Route detail",
   "routeIdText": "Route #{routeId}",
   "ordersAndDelayedOrdersCount": "📦 {ordersCount} orders | ⚠️ {delayedOrdersCount} delayed",
-  "orderId": "Order {orderId}",
+  "orderId": "Order #{orderId}",
   "deliverByEtaAndRisk": "Deliver by {deliverByHour}:{deliverByMinute} • ETA {plannedEtaHour}:{plannedEtaMinute} • {deliveryRisk}",
   "deliveryRiskPdfText": "Delivery risk: {orderDeliveryRisk}",
   "clientFullNamePdfText": "Client: {clientFullName}",
@@ -141,5 +141,16 @@
   "atDoor": "At door",
   "failed": "Failed",
   "collectedEmpties": "Collected empties",
-  "deliveryResult": "Delivery result"
+  "deliveryResult": "Delivery result",
+  "orderInformation": "Order Information",
+  "bottlesForDelivery": "Bottles for delivery: {bottleQuantity}",
+  "deliveryConfirmation": "Delivery confirmation",
+  "resultDelivery": "Delivery result: {deliveryResult}",
+  "emptyContainersCollected": "Empty containers collected: {entiesCollected}",
+  "confirmationTime": "Confirmation time: {confirmedAt}",
+  "deliveryCoordinates": "Delivery coordinates: {latitude}, {longitude}",
+  "deliveryPhotos": "Delivery photos:",
+  "emptyDeliveryConfirmation": "Delivery confirmation has not yet been added (order is being processed).",
+  "active": "Active",
+  "delivered": "Delivered"
 }

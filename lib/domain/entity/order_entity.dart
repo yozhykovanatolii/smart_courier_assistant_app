@@ -12,6 +12,15 @@ enum DeliveryRisk {
   const DeliveryRisk(this.text);
 }
 
+enum OrderStatus {
+  active('Active'),
+  delivered('Delivered');
+
+  final String statusText;
+
+  const OrderStatus(this.statusText);
+}
+
 class OrderEntity {
   final String id;
   final String clientFullName;
@@ -22,7 +31,7 @@ class OrderEntity {
   final DateTime deliveryBy;
   final DeliveryRisk deliveryRisk;
   final ProofDeliveryEntity? proofDeliveryEntity;
-  final String status;
+  final OrderStatus status;
   final int orderIndex;
 
   OrderEntity({
@@ -50,7 +59,7 @@ class OrderEntity {
       deliveryBy: DateTime.now(),
       deliveryRisk: DeliveryRisk.onTime,
       proofDeliveryEntity: null,
-      status: '',
+      status: OrderStatus.active,
       orderIndex: 0,
     );
   }
@@ -65,7 +74,7 @@ class OrderEntity {
     DateTime? deliveryBy,
     DeliveryRisk? deliveryRisk,
     ProofDeliveryEntity? proofDeliveryEntity,
-    String? status,
+    OrderStatus? status,
     int? orderIndex,
   }) {
     return OrderEntity(

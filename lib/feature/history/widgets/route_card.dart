@@ -34,7 +34,7 @@ class RouteCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                route.routeId,
+                S.of(context).routeIdText(route.routeId),
                 style: Theme.of(
                   context,
                 ).textTheme.titleMedium?.copyWith(fontSize: 16),
