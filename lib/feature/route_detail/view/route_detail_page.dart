@@ -41,6 +41,7 @@ class _RouteDetailView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = S.of(context);
     return Scaffold(
       body: BlocListener<AppBloc, AppState>(
         listener: (context, state) {
@@ -62,7 +63,7 @@ class _RouteDetailView extends StatelessWidget {
                 children: [
                   const ArrowBackButton(),
                   Text(
-                    S.of(context).routeDetail,
+                    l10n.routeDetail,
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(width: 32),
@@ -70,7 +71,7 @@ class _RouteDetailView extends StatelessWidget {
               ),
               const SizedBox(height: 20),
               Text(
-                S.of(context).routeIdText(route.routeId),
+                l10n.routeIdText(route.routeId),
                 style: Theme.of(context).textTheme.titleMedium?.copyWith(
                   fontSize: 20,
                 ),
@@ -86,12 +87,10 @@ class _RouteDetailView extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Text(
-                S
-                    .of(context)
-                    .ordersAndDelayedOrdersCount(
-                      route.ordersCount,
-                      route.delayedOrdersCount,
-                    ),
+                l10n.ordersAndDelayedOrdersCount(
+                  route.ordersCount,
+                  route.delayedOrdersCount,
+                ),
                 style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                   fontSize: 17,
                 ),
@@ -110,15 +109,18 @@ class _RouteDetailView extends StatelessWidget {
                     }
                     if (state is RouteDetailSuccessState) {
                       final routeOrders = state.routeOrders;
-                      return ListView.builder(
-                        itemBuilder: (context, index) {
-                          return RouteOrderCard(
-                            index: index + 1,
-                            order: routeOrders[index],
-                          );
-                        },
-                        itemCount: routeOrders.length,
-                      );
+                      final errorMessage = l10n.dataNotFound;
+                      return routeOrders.isEmpty
+                          ? ErrorOrdersSection(errorMessage: errorMessage)
+                          : ListView.builder(
+                              itemBuilder: (context, index) {
+                                return RouteOrderCard(
+                                  index: index + 1,
+                                  order: routeOrders[index],
+                                );
+                              },
+                              itemCount: routeOrders.length,
+                            );
                     }
                     return const Center(
                       child: AppProgressIndicator(
@@ -145,8 +147,6 @@ class _RouteDetailView extends StatelessWidget {
     switch (routeDetailErrorType) {
       case RouteDetailErrorType.invalidCredentials:
         return l10n.invalidCredential;
-      case RouteDetailErrorType.dataNotFound:
-        return l10n.dataNotFound;
       case RouteDetailErrorType.unknown:
         return l10n.somethingWentWrong;
     }
