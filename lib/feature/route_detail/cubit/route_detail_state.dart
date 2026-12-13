@@ -14,7 +14,6 @@ final class RouteDetailSuccessState extends RouteDetailState {
 
 enum RouteDetailErrorType {
   invalidCredentials,
-  dataNotFound,
   unknown,
 }
 
