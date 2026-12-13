@@ -144,9 +144,6 @@ class OrderClient {
       if (statusCode == 401) {
         throw InvalidCredentialsException();
       }
-      if (statusCode == 404) {
-        throw DataNotFoundException();
-      }
       rethrow;
     }
   }
