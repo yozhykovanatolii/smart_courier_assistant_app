@@ -57,6 +57,7 @@ dependencies:
   flutter_secure_storage: ^10.3.1
   dio: ^5.10.0
   pin_code_fields: ^10.1.2
+  flutter_launcher_icons: ^0.14.4
 
 dev_dependencies:
   flutter_test:
@@ -83,6 +84,7 @@ flutter:
   uses-material-design: true
   assets:
     - .env
+    - assets/icons/app_logo_icon.png
     - assets/icons/google.jpg
   fonts:
     - family: Inter
