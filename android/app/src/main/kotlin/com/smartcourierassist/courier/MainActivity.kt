@@ -1,4 +1,4 @@
-package com.example.smart_courier_assistant_app
+package com.smartcourierassist.courier
 
 import android.content.Intent
 import android.net.Uri
