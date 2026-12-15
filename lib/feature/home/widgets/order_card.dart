@@ -83,7 +83,7 @@ class _DottedLine extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: List.generate(
-        20,
+        15,
         (_) => Container(
           width: 2,
           height: 5,

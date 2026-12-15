@@ -19,7 +19,7 @@ class RecommendationAiClient {
 
     try {
       final response = await _dio.post(
-        '/routes/analysis',
+        '/routes/today/analysis',
         data: analysis.toJson(),
       );
       final jsonData = response.data as Map<String, dynamic>;

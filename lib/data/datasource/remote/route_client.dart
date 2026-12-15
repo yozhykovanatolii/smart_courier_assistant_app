@@ -27,7 +27,7 @@ class RouteClient {
 
     try {
       final response = await _dio.post(
-        '/routes/optimize',
+        '/routes/today/optimize',
         data: routeOptimization.toMap(),
       );
       final jsonList = response.data as List;
