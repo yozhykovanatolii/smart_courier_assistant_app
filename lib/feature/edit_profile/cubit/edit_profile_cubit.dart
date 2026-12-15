@@ -52,7 +52,7 @@ class EditProfileCubit extends Cubit<EditProfileState> {
     emit(
       state.copyWith(
         phoneNumberValidator: PhoneNumberValidator.dirty(
-          phoneNumber: phoneNumber,
+          phoneNumber: '+380$phoneNumber',
         ),
       ),
     );

@@ -11,6 +11,7 @@ import 'package:smart_courier_assistant_app/feature/edit_profile/cubit/edit_prof
 import 'package:smart_courier_assistant_app/feature/edit_profile/widgets/widgets.dart';
 import 'package:smart_courier_assistant_app/localization/generated/l10n.dart';
 import 'package:smart_courier_assistant_app/router/app_router.gr.dart';
+import 'package:smart_courier_assistant_app/ui/extensions/phone_format_extension.dart';
 import 'package:smart_courier_assistant_app/ui/ui_helper.dart';
 import 'package:smart_courier_assistant_app/ui/widgets/arrow_back_button.dart';
 
@@ -45,7 +46,8 @@ class _EditProfileViewState extends State<_EditProfileView> {
       if (appState is AppAuthenticatedState) {
         context.read<EditProfileCubit>().fetchUserProfile(appState.user);
         _fullNameController.text = appState.user.fullName;
-        _phoneNumberController.text = appState.user.phoneNumber;
+        _phoneNumberController.text = appState.user.phoneNumber
+            .withoutUkraineCode();
       }
     });
     super.initState();

@@ -8,6 +8,7 @@ import 'package:smart_courier_assistant_app/feature/save_order/cubit/save_order_
 import 'package:smart_courier_assistant_app/feature/save_order/cubit/save_order_state.dart';
 import 'package:smart_courier_assistant_app/feature/save_order/widgets/widgets.dart';
 import 'package:smart_courier_assistant_app/localization/generated/l10n.dart';
+import 'package:smart_courier_assistant_app/ui/extensions/phone_format_extension.dart';
 import 'package:smart_courier_assistant_app/ui/theme/app_colors.dart';
 import 'package:smart_courier_assistant_app/ui/ui_helper.dart';
 
@@ -52,7 +53,8 @@ class _SaveOrderViewState extends State<_SaveOrderView> {
       _cubit.editOrder(widget.order);
       _addressController.text = widget.order?.address.name ?? '';
       _clientFullNameController.text = widget.order?.clientFullName ?? '';
-      _clientPhoneNumberController.text = widget.order?.clientPhoneNumber ?? '';
+      _clientPhoneNumberController.text =
+          widget.order?.clientPhoneNumber.withoutUkraineCode() ?? '';
     });
     super.initState();
   }
