@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get_it/get_it.dart';
+import 'package:posthog_flutter/posthog_flutter.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:smart_courier_assistant_app/bloc/app/app_bloc.dart';
 import 'package:smart_courier_assistant_app/bloc/app/app_event.dart';
@@ -18,10 +19,20 @@ Future<void> main() async {
   await dotenv.load();
   final apiBaseUrl = dotenv.env['API_BASE_URL'];
   final sentryProjectDNS = dotenv.env['SENTRY_PROJECT_DNS'];
-  if (apiBaseUrl == null || sentryProjectDNS == null) {
-    throw MissingConfigException('API or Sentry DNS config is missing');
+  final posthogProjectToken = dotenv.env['POSTHOG_PROJECT_TOKEN'];
+  if (apiBaseUrl == null ||
+      sentryProjectDNS == null ||
+      posthogProjectToken == null) {
+    throw MissingConfigException(
+      'API, Sentry DNS or Posthog config is missing',
+    );
   }
   Dependencies.setupDependencies(apiBaseUrl);
+  final config = PostHogConfig(posthogProjectToken);
+  config.host = 'https://us.i.posthog.com';
+  config.sessionReplay = false;
+  config.captureApplicationLifecycleEvents = true;
+  await Posthog().setup(config);
   await SentryFlutter.init(
     (options) {
       options.dsn = sentryProjectDNS;
@@ -74,7 +85,12 @@ class SmartCourierAssistantApp extends StatelessWidget {
       theme: isDarkMode ? AppTheme.darkTheme : AppTheme.lightTheme,
       locale: Locale(languageCode),
       supportedLocales: S.delegate.supportedLocales,
-      routerConfig: _appRouter.config(),
+      routerConfig: _appRouter.config(
+        navigatorObservers: () => [
+          PosthogObserver(),
+          SentryNavigatorObserver(),
+        ],
+      ),
     );
   }
 }
