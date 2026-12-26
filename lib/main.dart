@@ -3,11 +3,12 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get_it/get_it.dart';
+import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:smart_courier_assistant_app/bloc/app/app_bloc.dart';
 import 'package:smart_courier_assistant_app/bloc/app/app_event.dart';
 import 'package:smart_courier_assistant_app/bloc/settings/settings_cubit.dart';
 import 'package:smart_courier_assistant_app/dependencies.dart';
-import 'package:smart_courier_assistant_app/exceptions/missing_api_config_exception.dart';
+import 'package:smart_courier_assistant_app/exceptions/missing_config_exception.dart';
 import 'package:smart_courier_assistant_app/localization/generated/l10n.dart';
 import 'package:smart_courier_assistant_app/router/app_router.dart';
 import 'package:smart_courier_assistant_app/ui/theme/app_theme.dart';
@@ -16,27 +17,35 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load();
   final apiBaseUrl = dotenv.env['API_BASE_URL'];
-  if (apiBaseUrl == null) {
-    throw MissingApiConfigException('API config is missing');
+  final sentryProjectDNS = dotenv.env['SENTRY_PROJECT_DNS'];
+  if (apiBaseUrl == null || sentryProjectDNS == null) {
+    throw MissingConfigException('API or Sentry DNS config is missing');
   }
   Dependencies.setupDependencies(apiBaseUrl);
-  runApp(
-    MultiBlocProvider(
-      providers: [
-        BlocProvider(
-          create: (_) {
-            final appBloc = GetIt.I<AppBloc>();
-            appBloc
-              ..add(AppUserSubscriptionRequested())
-              ..add(AppStarted());
-            return appBloc;
-          },
-        ),
-        BlocProvider(
-          create: (_) => GetIt.I<SettingsCubit>()..fetchSettings(),
-        ),
-      ],
-      child: const SmartCourierAssistantApp(),
+  await SentryFlutter.init(
+    (options) {
+      options.dsn = sentryProjectDNS;
+      options.replay.onErrorSampleRate = 1.0;
+      options.replay.sessionSampleRate = 0.0;
+    },
+    appRunner: () => runApp(
+      MultiBlocProvider(
+        providers: [
+          BlocProvider(
+            create: (_) {
+              final appBloc = GetIt.I<AppBloc>();
+              appBloc
+                ..add(AppUserSubscriptionRequested())
+                ..add(AppStarted());
+              return appBloc;
+            },
+          ),
+          BlocProvider(
+            create: (_) => GetIt.I<SettingsCubit>()..fetchSettings(),
+          ),
+        ],
+        child: const SmartCourierAssistantApp(),
+      ),
     ),
   );
 }
