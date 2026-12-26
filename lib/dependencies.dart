@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:get_it/get_it.dart';
+import 'package:sentry_dio/sentry_dio.dart';
 import 'package:smart_courier_assistant_app/bloc/app/app_bloc.dart';
 import 'package:smart_courier_assistant_app/bloc/settings/settings_cubit.dart';
 import 'package:smart_courier_assistant_app/data/datasource/local/secure_storage.dart';
@@ -70,6 +71,7 @@ class Dependencies {
       dio.interceptors.add(
         AuthInterceptor(dio, secureStorage, sessionManager),
       );
+      dio.addSentry();
       return dio;
     });
   }

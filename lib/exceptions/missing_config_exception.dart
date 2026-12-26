@@ -1,5 +1,5 @@
-class MissingApiConfigException implements Exception {
-  MissingApiConfigException(this.errorMessage);
+class MissingConfigException implements Exception {
+  MissingConfigException(this.errorMessage);
 
   final String errorMessage;
 
