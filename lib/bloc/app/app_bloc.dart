@@ -4,6 +4,7 @@ import 'package:smart_courier_assistant_app/bloc/app/app_state.dart';
 import 'package:smart_courier_assistant_app/domain/repository/auth_repository.dart';
 import 'package:smart_courier_assistant_app/domain/repository/user_repository.dart';
 import 'package:smart_courier_assistant_app/exceptions/invalid_credentials_exception.dart';
+import 'package:smart_courier_assistant_app/utils/analytics_service.dart';
 
 class AppBloc extends Bloc<AppEvent, AppState> {
   AppBloc(this._authRepository, this._userRepository)
@@ -23,9 +24,12 @@ class AppBloc extends Bloc<AppEvent, AppState> {
     await emit.forEach(
       _userRepository.getUserCurrentData(),
       onData: (user) {
-        return user == null
-            ? AppUnauthenticatedState()
-            : AppAuthenticatedState(user);
+        if (user == null) {
+          AnalyticsService.resetUser();
+          return AppUnauthenticatedState();
+        }
+        AnalyticsService.identifyUser(user.id);
+        return AppAuthenticatedState(user);
       },
     );
   }
