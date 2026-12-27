@@ -3,6 +3,7 @@ import 'package:formz/formz.dart';
 import 'package:smart_courier_assistant_app/exceptions/login_exception.dart';
 import 'package:smart_courier_assistant_app/domain/repository/auth_repository.dart';
 import 'package:smart_courier_assistant_app/feature/login/cubit/login_state.dart';
+import 'package:smart_courier_assistant_app/utils/analytics_service.dart';
 import 'package:smart_courier_assistant_app/validation/email_validator.dart';
 import 'package:smart_courier_assistant_app/validation/password_validator.dart';
 
@@ -34,8 +35,13 @@ class LoginCubit extends Cubit<LoginState> {
         state.emailValidator.value,
         state.passwordValidator.value,
       );
+      await AnalyticsService.trackEvent('login_succeeded');
       emit(state.copyWith(loginStatus: FormzSubmissionStatus.success));
     } on LoginException catch (exception) {
+      await AnalyticsService.trackEvent(
+        'login_failed',
+        properties: {'reason': exception.errorStatus.name},
+      );
       emit(
         state.copyWith(
           loginErrorStatus: exception.errorStatus,

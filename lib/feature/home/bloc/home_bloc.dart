@@ -12,6 +12,7 @@ import 'package:smart_courier_assistant_app/domain/repository/route_repository.d
 import 'package:smart_courier_assistant_app/domain/repository/user_repository.dart';
 import 'package:smart_courier_assistant_app/feature/home/bloc/home_event.dart';
 import 'package:smart_courier_assistant_app/feature/home/bloc/home_state.dart';
+import 'package:smart_courier_assistant_app/utils/analytics_service.dart';
 
 class HomeBloc extends Bloc<HomeEvent, HomeState> {
   final OrderRepository _orderRepository;
@@ -148,12 +149,26 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         ),
       );
     } on PermissionDeniedException {
+      await AnalyticsService.trackEvent(
+        'permission_denied',
+        properties: {
+          'type': 'location',
+          'reason': UserActionError.locationPermissionDenied.name,
+        },
+      );
       emit(
         state.copyWith(
           userActionError: UserActionError.locationPermissionDenied,
         ),
       );
     } on GeolocationException {
+      await AnalyticsService.trackEvent(
+        'permission_denied',
+        properties: {
+          'type': 'location',
+          'reason': UserActionError.locationServiceDisabled.name,
+        },
+      );
       emit(
         state.copyWith(
           userActionError: UserActionError.locationServiceDisabled,
@@ -183,6 +198,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         state.latitude,
         state.longitude,
       );
+      await AnalyticsService.trackEvent(
+        'route_optimized',
+        properties: {
+          'stops_count': updatedOrders.length,
+          'has_ai_recommendation': recommendation.isNotEmpty,
+        },
+      );
       emit(
         state.copyWith(
           routePoints: routePoints,
@@ -191,6 +213,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         ),
       );
     } on OptimizationRouteException {
+      await AnalyticsService.trackEvent(
+        'route_optimization_failed',
+        properties: {
+          'reason': OptimizationErrorType.failedCalculateOptimalRoute.name,
+          'stops_count': state.orders.length,
+        },
+      );
       emit(
         state.copyWith(
           optimizationErrorType:
@@ -199,6 +228,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         ),
       );
     } on InvalidCredentialsException {
+      await AnalyticsService.trackEvent(
+        'route_optimization_failed',
+        properties: {
+          'reason': OptimizationErrorType.invalidCredentials.name,
+          'stops_count': state.orders.length,
+        },
+      );
       emit(
         state.copyWith(
           optimizationErrorType: OptimizationErrorType.invalidCredentials,
@@ -206,6 +242,13 @@ class HomeBloc extends Bloc<HomeEvent, HomeState> {
         ),
       );
     } on AccessDeniedException {
+      await AnalyticsService.trackEvent(
+        'route_optimization_failed',
+        properties: {
+          'reason': OptimizationErrorType.accessDenied.name,
+          'stops_count': state.orders.length,
+        },
+      );
       emit(
         state.copyWith(
           optimizationErrorType: OptimizationErrorType.accessDenied,

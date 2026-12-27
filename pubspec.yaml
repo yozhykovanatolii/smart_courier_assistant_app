@@ -61,6 +61,7 @@ dependencies:
   flutter_native_splash: ^2.4.8
   sentry_flutter: ^10.10.0
   sentry_dio: ^10.10.0
+  posthog_flutter: ^6.7.0
 
 dev_dependencies:
   flutter_test:

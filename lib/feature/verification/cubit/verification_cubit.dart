@@ -4,6 +4,7 @@ import 'package:smart_courier_assistant_app/domain/repository/auth_repository.da
 import 'package:smart_courier_assistant_app/exceptions/resending_code_exception.dart';
 import 'package:smart_courier_assistant_app/exceptions/verification_code_exception.dart';
 import 'package:smart_courier_assistant_app/feature/verification/cubit/verification_state.dart';
+import 'package:smart_courier_assistant_app/utils/analytics_service.dart';
 import 'package:smart_courier_assistant_app/validation/otp_code_validator.dart';
 
 class VerificationCubit extends Cubit<VerificationState> {
@@ -32,6 +33,7 @@ class VerificationCubit extends Cubit<VerificationState> {
         email,
         state.otpCodeValidator.value,
       );
+      await AnalyticsService.trackEvent('otp_verified');
       emit(
         state.copyWith(
           verificationStatus: FormzSubmissionStatus.success,
@@ -40,6 +42,12 @@ class VerificationCubit extends Cubit<VerificationState> {
         ),
       );
     } on VerificationCodeException catch (exception) {
+      await AnalyticsService.trackEvent(
+        'otp_failed',
+        properties: {
+          'reason': exception.errorStatus.name,
+        },
+      );
       emit(
         state.copyWith(
           verificationErrorStatus: exception.errorStatus,
@@ -55,6 +63,7 @@ class VerificationCubit extends Cubit<VerificationState> {
     emit(state.copyWith(resendingCodeStatus: FormzSubmissionStatus.inProgress));
     try {
       await _authRepository.resendCode(email);
+      await AnalyticsService.trackEvent('otp_resent');
       emit(
         state.copyWith(
           resendingCodeStatus: FormzSubmissionStatus.success,
