@@ -87,7 +87,6 @@ class SmartCourierAssistantApp extends StatelessWidget {
       supportedLocales: S.delegate.supportedLocales,
       routerConfig: _appRouter.config(
         navigatorObservers: () => [
-          PosthogObserver(),
           SentryNavigatorObserver(),
         ],
       ),

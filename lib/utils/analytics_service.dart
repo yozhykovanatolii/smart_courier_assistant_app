@@ -10,4 +10,14 @@ class AnalyticsService {
   }
 
   static Future<void> resetUser() async => await _posthog.reset();
+
+  static Future<void> trackEvent(
+    String name, {
+    Map<String, Object>? properties,
+  }) async {
+    await _posthog.capture(
+      eventName: name,
+      properties: properties,
+    );
+  }
 }

@@ -3,6 +3,7 @@ import 'package:formz/formz.dart';
 import 'package:smart_courier_assistant_app/exceptions/register_exception.dart';
 import 'package:smart_courier_assistant_app/domain/repository/auth_repository.dart';
 import 'package:smart_courier_assistant_app/feature/register/cubit/register_state.dart';
+import 'package:smart_courier_assistant_app/utils/analytics_service.dart';
 import 'package:smart_courier_assistant_app/validation/email_validator.dart';
 import 'package:smart_courier_assistant_app/validation/full_name_validator.dart';
 import 'package:smart_courier_assistant_app/validation/password_validator.dart';
@@ -56,6 +57,7 @@ class RegisterCubit extends Cubit<RegisterState> {
         state.fullNameValidator.value,
         state.phoneNumberValidator.value,
       );
+      await AnalyticsService.trackEvent('signup_started');
       emit(
         state.copyWith(
           formStatus: FormzSubmissionStatus.success,
@@ -63,6 +65,12 @@ class RegisterCubit extends Cubit<RegisterState> {
         ),
       );
     } on RegisterException catch (exception) {
+      await AnalyticsService.trackEvent(
+        'signup_failed',
+        properties: {
+          'reason': exception.registerErrorStatus.name,
+        },
+      );
       emit(
         state.copyWith(
           formStatus: FormzSubmissionStatus.failure,

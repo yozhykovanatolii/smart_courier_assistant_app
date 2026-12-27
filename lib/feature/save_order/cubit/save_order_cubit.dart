@@ -8,6 +8,7 @@ import 'package:smart_courier_assistant_app/exceptions/invalid_validation_except
 import 'package:smart_courier_assistant_app/domain/entity/order_entity.dart';
 import 'package:smart_courier_assistant_app/domain/repository/order_repository.dart';
 import 'package:smart_courier_assistant_app/feature/save_order/cubit/save_order_state.dart';
+import 'package:smart_courier_assistant_app/utils/analytics_service.dart';
 import 'package:smart_courier_assistant_app/validation/address_validator.dart';
 import 'package:smart_courier_assistant_app/validation/full_name_validator.dart';
 import 'package:smart_courier_assistant_app/validation/phone_number_validator.dart';
@@ -72,6 +73,7 @@ class SaveOrderCubit extends Cubit<SaveOrderState> {
     emit(state.copyWith(deletingStatus: FormzSubmissionStatus.inProgress));
     try {
       await _orderRepository.deleteOrder(orderId);
+      await AnalyticsService.trackEvent('order_deleted');
       emit(state.copyWith(deletingStatus: FormzSubmissionStatus.success));
     } on InvalidCredentialsException {
       emit(
@@ -116,6 +118,7 @@ class SaveOrderCubit extends Cubit<SaveOrderState> {
   }
 
   Future<void> saveOrder(OrderEntity? order) async {
+    final isNewOrder = order == null;
     emit(state.copyWith(formStatus: FormzSubmissionStatus.inProgress));
     try {
       await _orderRepository.saveOrder(
@@ -125,6 +128,12 @@ class SaveOrderCubit extends Cubit<SaveOrderState> {
         state.deliveryBy,
         state.bottleQuantity,
         currentOrder: order,
+      );
+      await AnalyticsService.trackEvent(
+        isNewOrder ? 'order_created' : 'order_updated',
+        properties: {
+          'bottles_count': state.bottleQuantity,
+        },
       );
       emit(state.copyWith(formStatus: FormzSubmissionStatus.success));
     } on InvalidCredentialsException {

@@ -11,6 +11,7 @@ import 'package:smart_courier_assistant_app/exceptions/permission_deny_exception
 import 'package:smart_courier_assistant_app/exceptions/photo_not_selected_exception.dart';
 import 'package:smart_courier_assistant_app/feature/proof_delivery/cubit/delivery_result_mapper.dart';
 import 'package:smart_courier_assistant_app/feature/proof_delivery/cubit/proof_delivery_state.dart';
+import 'package:smart_courier_assistant_app/utils/analytics_service.dart';
 
 class ProofDeliveryCubit extends Cubit<ProofDeliveryState> {
   final OrderRepository _orderRepository;
@@ -25,6 +26,13 @@ class ProofDeliveryCubit extends Cubit<ProofDeliveryState> {
         ..add(photoUrl);
       emit(state.copyWith(orderPhotos: updatedOrderPhotos));
     } on PermissionDenyException {
+      await AnalyticsService.trackEvent(
+        'permission_denied',
+        properties: {
+          'type': 'storage',
+          'reason': ProofDeliveryErrorType.storagePermissionDeny.name,
+        },
+      );
       emit(
         state.copyWith(
           deliveryErrorType: ProofDeliveryErrorType.storagePermissionDeny,
@@ -80,6 +88,14 @@ class ProofDeliveryCubit extends Cubit<ProofDeliveryState> {
         state.emptiesCollected,
         state.deliveryResult.deliveryResultText,
         state.orderPhotos,
+      );
+      await AnalyticsService.trackEvent(
+        'delivery_completed',
+        properties: {
+          'result': state.deliveryResult.name,
+          'photos_count': state.orderPhotos.length,
+          'empties_collected': state.emptiesCollected,
+        },
       );
       emit(state.copyWith(formStatus: FormzSubmissionStatus.success));
     } on PermissionDeniedException {
